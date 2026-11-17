@@ -763,7 +763,7 @@ class Task():
                 else:
                     print('best.pth also does not exist.')
                     use_default = 1
-            elif training_mode == 'one_off':
+            elif training_mode == 'one-off':
                 print("Using default path.")
                 use_default = 1
 
@@ -782,7 +782,7 @@ class Task():
             init_epoch = int(str1.join(os.path.basename(model_path).split('_')[0][1:]))
             self.init_epoch = init_epoch
 
-        if training_mode == 'one_off':
+        if training_mode == 'one-off':
             if self.cfg["set_epoch"]:
                 if isinstance(self.cfg["set_epoch"], int):
                     self.init_epoch = self.cfg["set_epoch"]
