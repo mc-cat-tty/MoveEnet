@@ -1,6 +1,15 @@
 """
 @Fire
 https://github.com/fire717
+
+Typical usage (@mc-cat-tty):
+    time CUDA_DEVICE_ORDER=PCI_BUS_ID python -m train \
+        --GPU_ID 1 --dataset h36m --save_dir ../results/h36m_SCARF/bs_6_a_4_gk_5x5/try1 --label mpii_pretrained_h36m_finetuned_scarf_finetuned \
+        --learning_rate 1e-4 --weight_decay 1e-4 --optimizer Adam --epochs 30 --scheduler MultiStepLR-15,25-0.1 \
+        --default_ckpt checkpoints/mpii_pretrained_h36m_finetuned/mpii_pretrained_h36m_finetuned.pth \
+        --img_path ../datasets/h36m_SCARF/all_scarf_b6_6_a_4_gk_5x5/h36m_SCARF \
+        --train_label_path ../datasets/h36m_SCARF/all_scarf_b6_6_a_4_gk_5x5/h36m_anno/train.json \
+        --val_label_path ../datasets/h36m_SCARF/all_scarf_b6_6_a_4_gk_5x5/h36m_anno/val.json
 """
 from lib import init, Data, MoveNet, Task
 from config import cfg
