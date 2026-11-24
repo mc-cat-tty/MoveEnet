@@ -14,9 +14,11 @@ Eg: python -m scripts.split_trainval --annotations ../datasets/h36m_SCARF/all_sc
 import os
 import sys
 import json
-from argparse import ArgumentParser, ArgumentDefaultsHelpFormatter
 from pathlib import Path
 import random
+from collections import Counter
+from argparse import ArgumentParser, ArgumentDefaultsHelpFormatter
+
 
 
 def read_data(path):
@@ -123,8 +125,8 @@ def parse_args():
                              "(ratio leaks near-identical consecutive frames into validation, avoid using it for E-H36M dataset).")
     parser.add_argument("--val_subjects", nargs="+", default=["S8"],
                         help="Subjects used for validation in subject mode.")
-    parser.add_argument("--test_subjects", nargs="+", default=["S9", "S11"],
-                    help="Subjects used for test set evaluation (obv not performed during training) that must be held out of train and val sets. Works in all three modalities.")
+    parser.add_argument("--test_subjects", nargs="+", default=[],
+                    help="Subjects used for test set evaluation (obv not performed during training) that must be held out of train and val sets. Works in all three modalities. Suggested for H3.6m: S9, S11")
     parser.add_argument("--val_cams", nargs="+", default=["cam4"],
                         help="Cameras used for validation in camera mode.")
     parser.add_argument("--val_split", type=float, default=20,
@@ -171,6 +173,9 @@ def main(args):
         data_val = sorted(data_val, key=lambda d: d["img_name"])[::args.val_stride]
         random.shuffle(data_val)
 
+    for name, split_data in (("train", data_train), ("val", data_val)):
+        print(f"  {name} subjects:", dict(sorted(Counter(d["img_name"].split('_')[1] for d in split_data).items())))
+    
     print(f"total: {len(data)}, train: {len(data_train)}, val: {len(data_val)}")
     if not data_train or not data_val:
         sys.exit("One of the splits is empty: check --mode and --val_subjects/--val_cams.")
