@@ -12,11 +12,14 @@ albumentations~=1.1.0
 Pillow~=8.4.0
 torchsummary~=1.5.1
 onnxruntime
-tensorboard==2.8.0
 protobuf==3.20.3
 # torch 1.10 imports distutils.version via setuptools; newer setuptools breaks this
 setuptools==58.0.4
 
-# for data inspection
+# For data inspection
 # 1.16.0+ pins protobuf==6.33.x, which breaks tensorboard 2.8.0 with protobuf 3.20.3
 fiftyone==1.14.2
+
+# Tensorboard/training trends visualization
+tensorboard==2.8.0
+tensorflow==2.20.0
