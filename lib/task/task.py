@@ -556,11 +556,10 @@ class Task():
             regs_loss_sum += regs_loss
             offset_loss_sum += offset_loss
 
-            if self.cfg['clip_gradient']:
-                clipGradient(self.optimizer, self.cfg['clip_gradient'])
-
             self.optimizer.zero_grad()  # 把梯度置零
             total_loss.backward()  # 计算梯度
+            if self.cfg['clip_gradient']:
+                clipGradient(self.optimizer, self.cfg['clip_gradient'])
             self.optimizer.step()  # 更新参数
 
             ### evaluate
